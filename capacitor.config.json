@@ -1,7 +1,7 @@
 {
   "appId": "org.rafiq.specialeducation",
   "appName": "رفيق التربية الخاصة",
-  "webDir": ".",
+  "webDir": "www",
   "server": {
     "androidScheme": "https"
   }

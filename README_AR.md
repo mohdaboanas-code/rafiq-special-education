@@ -24,19 +24,22 @@
 
 > ملاحظة: فتح index.html مباشرة عبر file:// لا يضمن عمل Service Worker أو خصائص التثبيت. يلزم HTTPS أو localhost.
 
-## تجهيز مشروع Android لإنتاج APK
+## بناء APK لأندرويد
 
-المشروع مهيأ مبدئياً لـ Capacitor:
+يُبنى APK تجريبي تلقائياً عند التحديث إلى الفرع `main`، وعند فتح طلب دمج، ويمكن تشغيله يدوياً من تبويب Actions عبر `Run workflow`. يستخدم البناء Node.js 22 وJava 21، وينفّذ فحص JavaScript وتجهيز ملفات الويب في `www` ثم ينشئ منصة Android ويزامن Capacitor ويبني Debug APK.
 
-1. ثبّت Node.js LTS وAndroid Studio وAndroid SDK وJDK المتوافق مع إصدار Android Gradle Plugin.
-2. من داخل مجلد المشروع نفّذ: `npm install`
-3. نفّذ: `npm run android:add`
-4. نفّذ: `npm run android:sync`
-5. افتح Android Studio عبر: `npm run android:open`
-6. اختبر التطبيق على جهاز Android فعلي، ثم أنشئ APK من Build > Build Bundle(s) / APK(s) > Build APK(s).
-7. لا توزّع APK قبل اختبار التثبيت، التخزين بعد إغلاق التطبيق وإعادة فتحه، النسخ الاحتياطي والاستعادة، والعمل دون إنترنت.
+نزّل Artifact باسم `rafiq-special-education-debug-apk` من نتيجة البناء؛ يحتوي `app-debug.apk` القابل للتثبيت للاختبار. وللبناء محلياً، ثبّت Node.js 22 وJava 21 وAndroid SDK، ثم نفّذ:
 
-لم يُنتج APK داخل بيئة إعداد هذا الإصدار؛ يلزم Android SDK/Gradle وبيئة بناء Android لإنتاجه وتوقيعه.
+```sh
+npm ci
+npm run web:check
+npm run web:build
+npm run android:add
+npm run android:sync
+cd android && ./gradlew assembleDebug
+```
+
+لا توزّع APK التجريبي للنشر العام. اختبر التثبيت والتخزين والنسخ الاحتياطي والاستعادة والعمل دون إنترنت على جهاز Android.
 
 ## حدود مهمة قبل الاستخدام الفعلي
 
