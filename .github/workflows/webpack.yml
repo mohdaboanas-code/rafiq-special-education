@@ -51,7 +51,7 @@ jobs:
         run: ./gradlew assembleDebug
         working-directory: android
       - name: Upload debug APK
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: rafiq-special-education-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
