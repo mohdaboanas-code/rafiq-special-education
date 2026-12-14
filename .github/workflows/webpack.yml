@@ -43,6 +43,8 @@ jobs:
         run: npm run web:build
       - name: Create Android platform
         run: npx cap add android
+      - name: Set Android app version
+        run: npm run android:version
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build debug APK

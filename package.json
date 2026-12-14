@@ -1,12 +1,13 @@
 {
   "name": "rafiq-special-education",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "رفيق التربية الخاصة - تطبيق محلي لإدارة التقييم والخطط التعليمية",
   "scripts": {
     "web:check": "node --check app.js",
     "web:build": "node scripts/build-web.js",
     "android:add": "cap add android",
+    "android:version": "node scripts/set-android-version.js",
     "android:sync": "cap sync android",
     "android:open": "cap open android"
   },
