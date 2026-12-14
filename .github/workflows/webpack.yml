@@ -28,7 +28,13 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Install Android SDK packages
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+        run: |
+          sdkmanager_path="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager -print -quit)"
+          if [ -z "$sdkmanager_path" ]; then
+            echo "Android SDK manager was not found."
+            exit 1
+          fi
+          "$sdkmanager_path" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
       - name: Install dependencies
         run: npm ci
       - name: Check JavaScript
