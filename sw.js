@@ -1,4 +1,4 @@
-const CACHE = "rafiq-pwa-v3";
+const CACHE = "rafiq-pwa-v4";
 const ASSETS = ["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./icons/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));

@@ -5,6 +5,7 @@
   "description": "رفيق التربية الخاصة - تطبيق محلي لإدارة التقييم والخطط التعليمية",
   "scripts": {
     "web:check": "node --check app.js",
+    "test": "node tests/import.test.js",
     "web:build": "node scripts/build-web.js",
     "android:add": "cap add android",
     "android:version": "node scripts/set-android-version.js",

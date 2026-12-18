@@ -224,8 +224,14 @@ td:first-child { color: var(--ink); font-weight: 700; }
 .history-item b { color: var(--navy); font-size: 12px; }
 .history-item span, .history-item small { color: var(--muted); }
 .history-item small { font-size: 10px; white-space: pre-wrap; }
-.group-levels { display: flex; gap: 7px; margin: 0 0 17px; }
-.group-levels span { flex: 1; padding: 8px 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: #627780; font-size: 10px; text-align: center; }
+.import-review-list { display: grid; gap: 10px; margin-top: 15px; }
+.import-merge-card { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+.import-merge-card h3 { margin: 0; color: var(--navy); font-size: 14px; }
+.import-merge-card p, .import-merge-card small { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.merge-field { display: grid; gap: 5px; color: var(--ink); font-size: 11px; }
+.merge-field select { width: 100%; }
+.group-levels { display: flex; align-items: stretch; gap: 7px; margin: 0 0 17px; }
+.group-levels span { flex: 1; padding: 8px 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: #627780; font-size: 10px; line-height: 1.5; text-align: center; }
 
 .backup-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 16px 0; }
 .file-button { position: relative; overflow: hidden; }
