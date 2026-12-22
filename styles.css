@@ -224,8 +224,9 @@ td:first-child { color: var(--ink); font-weight: 700; }
 .history-item b { color: var(--navy); font-size: 12px; }
 .history-item span, .history-item small { color: var(--muted); }
 .history-item small { font-size: 10px; white-space: pre-wrap; }
-.group-levels { display: flex; gap: 7px; margin: 0 0 17px; }
-.group-levels span { flex: 1; padding: 8px 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: #627780; font-size: 10px; text-align: center; }
+.group-levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 0 0 17px; }
+.group-levels span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 6px 4px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft); color: #627780; font-size: 10px; text-align: center; }
+.group-levels span b { display: grid; width: 23px; height: 23px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: var(--teal-soft); color: var(--teal); font-size: 11px; }
 
 .backup-actions { display: flex; flex-wrap: wrap; gap: 9px; margin: 16px 0; }
 .file-button { position: relative; overflow: hidden; }
@@ -403,7 +404,7 @@ body.dark .security-seal { background: #203d3b; color: #87ccbc; }
   .choice { min-height: 38px; justify-content: center; padding: 4px; font-size: 9px; white-space: normal; }
   .choice input { width: 15px; min-width: 15px; height: 15px; min-height: 15px; }
   .skill-note { grid-column: auto; min-height: 40px; }
-  .group-levels { gap: 5px; }
+  .group-levels { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
   .group-levels span { padding: 7px 2px; font-size: 8px; }
   .backup-actions { align-items: stretch; flex-direction: column; }
   .backup-actions .primary, .backup-actions .file-button { width: 100%; }
@@ -451,6 +452,13 @@ body.dark .security-seal { background: #203d3b; color: #87ccbc; }
 .report-section h3 { margin: 0 0 6px; color: var(--teal); font-size: 11px; }
 .report-section p { margin: 4px 0; color: var(--ink); font-size: 10px; white-space: pre-wrap; }
 .report-assessment { padding: 10px; border: 1px solid var(--line); border-radius: 9px; }
+.report-assessment p { overflow-wrap: anywhere; }
+.import-progress-wrap { display: grid; gap: 6px; margin: 14px 0; color: var(--muted); font-size: 10px; }
+.import-progress-wrap progress { width: 100%; height: 9px; accent-color: var(--teal); }
+.import-preview { margin: 12px 0; padding: 14px; border: 1px solid #cfe3dc; border-radius: 12px; background: #f3faf7; }
+.import-preview p { margin: 5px 0 11px; color: #536871; font-size: 11px; line-height: 1.8; }
+.import-preview p:last-of-type { overflow-wrap: anywhere; }
+.student-autosave { margin: 0; color: var(--teal); font-size: 10px; }
 .update-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .update-panel .panel-head { flex: 1 1 300px; margin-bottom: 0; }
 .version-chip { padding: 6px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 9px; white-space: nowrap; }
@@ -477,6 +485,7 @@ body.dark .report-toolbar label, body.dark .followup-form label { color: #b4c3c6
   .update-panel .panel-head { align-items: flex-start; }
   .group-snapshot { gap: 5px; }
   .group-snapshot span { flex: 1; justify-content: space-between; gap: 4px; padding: 7px 6px; font-size: 8px; }
+  .import-preview .primary { width: 100%; }
 }
 @media print {
   @page { size: A4; margin: 14mm; }
@@ -488,8 +497,7 @@ body.dark .report-toolbar label, body.dark .followup-form label { color: #b4c3c6
   body.print-student-report #view-reports > :not(.report-panel), body.print-student-report .report-panel > :not(.report-preview) { display: none !important; }
   body.print-student-report .report-preview { min-height: 0; border: 0; padding: 0; }
   .report-title { font-size: 18pt; }
-  .report-section { break-inside: avoid; }
   .report-section h3 { color: #1c6b62 !important; font-size: 12pt; }
   .report-section p { color: #222 !important; font-size: 10pt; }
-  .report-assessment { border-color: #bbb; }
+  .report-assessment { border-color: #bbb; break-inside: avoid; }
 }

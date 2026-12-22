@@ -39,10 +39,14 @@ jobs:
         run: npm ci
       - name: Check JavaScript
         run: npm run web:check
+      - name: Test local import normalization
+        run: npm test
       - name: Build web assets
         run: npm run web:build
       - name: Create Android platform
         run: npx cap add android
+      - name: Install local Android PDF print bridge
+        run: npm run android:print-plugin
       - name: Set Android app version
         run: npm run android:version
       - name: Sync Capacitor

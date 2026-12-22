@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'www');
 const assets = [
   'index.html',
+  'importer.js',
   'app.js',
   'styles.css',
   'manifest.webmanifest',
